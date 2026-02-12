@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】出版・広告業界 構造相関図 & DXソリューション</title>
+    <style>
+        :root {
+            /* 基本カラー */
+            --bg-color: #f4f7f9;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.08);
+            --border-radius: 8px;
+
+            /* 業界レイヤーカラー */
+            --client-color: #e74c3c;
+            --agency-color: #3498db;
+            --pub-color: #f1c40f;
+            --tech-color: #2ecc71;
+
+            /* リーガルテックカラー */
+            --lt-blue: #0056b3;
+            --lt-green: #28a745;
+            --lt-purple: #6f42c1;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 50px; }
+
+        h2 { 
+            border-left: 6px solid #2c3e50; 
+            padding-left: 15px; 
+            margin-top: 50px; 
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: #2c3e50;
+            background: #fff;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* --- PART 1: 業界構造図 --- */
+        .layer-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .layer {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 5px solid #ccc;
+        }
+        .layer-1 { border-left-color: var(--client-color); background: linear-gradient(to right, #fff, #ffebee); }
+        .layer-2 { border-left-color: var(--agency-color); background: linear-gradient(to right, #fff, #e3f2fd); }
+        .layer-3 { border-left-color: var(--pub-color); background: linear-gradient(to right, #fff, #fffde7); }
+        .layer-4 { border-left-color: var(--tech-color); background: linear-gradient(to right, #fff, #e8f5e9); }
+
+        .layer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+        .org-card {
+            background: rgba(255,255,255,0.9);
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 0.9em;
+            transition: transform 0.2s;
+        }
+        .org-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .org-name { font-weight: bold; font-size: 1.05em; margin-bottom: 5px; color: #2c3e50; }
+        .org-meta { font-size: 0.85em; color: #666; margin-bottom: 5px; }
+        .tag { display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: 0.75em; color: white; margin-right: 5px;}
+        
+        .arrow-connector { text-align: center; font-size: 20px; color: #bdc3c7; margin: -5px 0; z-index: 1; }
+
+        /* --- PART 2: 業務フロー (詳細版) --- */
+        .flow-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .flow-step {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid #ccc;
+        }
+        .flow-step.step-1 { border-top-color: #e74c3c; }
+        .flow-step.step-2 { border-top-color: #f39c12; }
+        .flow-step.step-3 { border-top-color: #27ae60; }
+        .flow-step.step-4 { border-top-color: #3498db; }
+
+        .step-title { font-weight: bold; display: block; margin-bottom: 5px; font-size: 1.1em; }
+        .doc-list { list-style: none; padding: 0; margin: 10px 0; }
+        .doc-item {
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .doc-tag { font-size: 0.7em; padding: 2px 5px; border-radius: 3px; background: #666; color: white; }
+        .pain-text { font-size: 0.8em; color: #c0392b; background: #fff5f5; padding: 5px; border-radius: 4px; margin-top: 8px; }
+
+        /* --- PART 3: リーガルテックソリューション (詳細版) --- */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .tech-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e0e0e0;
+        }
+        .tech-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        .tech-icon { font-size: 2rem; margin-right: 15px; }
+        .tech-title { font-size: 1.2rem; font-weight: bold; }
+        
+        .tech-esign .tech-title { color: var(--lt-blue); }
+        .tech-review .tech-title { color: var(--lt-purple); }
+        .tech-manage .tech-title { color: var(--lt-green); }
+
+        .problem-box { background: #fff5f5; border-left: 4px solid #e74c3c; padding: 10px; font-size: 0.9rem; margin-bottom: 10px; }
+        .solution-box { background: #f0fdf4; border-left: 4px solid #27ae60; padding: 10px; font-size: 0.9rem; margin-bottom: 10px; }
+        
+        .impact-list { padding-left: 0; list-style: none; font-size: 0.9rem; }
+        .impact-list li { margin-bottom: 5px; padding-left: 20px; position: relative; }
+        .impact-list li::before { content: "✔"; color: #27ae60; position: absolute; left: 0; font-weight: bold; }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .card-grid, .flow-container, .solution-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>出版・広告業界 エコシステム & DX相関図</h1>
+        <div class="subtitle">業界構造の全体像から、契約プロセスの詳細・リーガルテック導入効果までを網羅</div>
+    </header>
+
+    <h2>Part 1: 業界階層構造 (Macro Structure)</h2>
+    <div class="layer-container">
+        <div class="layer layer-1">
+            <div class="layer-header">
+                <span>第1層：広告主・ブランド（資金源）</span>
+                <small>予算執行・マーケティング戦略</small>
+            </div>
+            <div class="card-grid">
+                <div class="org-card">
+                    <div class="org-name">トヨタ自動車</div>
+                    <div class="org-meta">宣伝費: 約4,500億円</div>
+                    <div>オウンドメディア「トヨタイムズ」等、脱代理店の動きも加速。</div>
+                </div>
+                <div class="org-card">
+                    <div class="org-name">サントリーHD</div>
+                    <div class="org-meta">文化事業に強み</div>
+                    <div>出版・映像コンテンツとのタイアップに積極的。</div>
+                </div>
+                <div class="org-card">
+                    <div class="org-name">花王 / P&G</div>
+                    <div class="org-meta">消費財・日用品</div>
+                    <div>デジタル広告へのシフトとデータマーケティングを主導。</div>
+                </div>
+            </div>
+        </div>
+        <div class="arrow-connector">⬇ 広告費・製作費</div>
+
+        <div class="layer layer-2">
+            <div class="layer-header">
+                <span>第2層：広告代理店（ハブ機能）</span>
+                <small>メディアバイイング・企画仲介</small>
+            </div>
+            <div class="card-grid">
+                <div class="org-card">
+                    <span class="tag" style="background:#3498db">最大手</span>
+                    <span class="org-name">電通グループ</span>
+                    <div class="org-meta">収益: 約1.3兆円</div>
+                    <div>TV枠・スポーツ放映権・五輪等に圧倒的強み。</div>
+                </div>
+                <div class="org-card">
+                    <span class="tag" style="background:#3498db">大手</span>
+                    <span class="org-name">博報堂DY HD</span>
+                    <div class="org-meta">収益: 約9,600億円</div>
+                    <div>「生活者発想」とデータドリブンマーケティング。</div>
+                </div>
+                <div class="org-card">
+                    <span class="tag" style="background:#e67e22">ネット</span>
+                    <span class="org-name">サイバーエージェント</span>
+                    <div class="org-meta">売上: 約7,200億円</div>
+                    <div>ネット広告国内トップ。ABEMA等メディアも保有。</div>
+                </div>
+            </div>
+        </div>
+        <div class="arrow-connector">⬇ 制作発注・IP利用料</div>
+
+        <div class="layer layer-3">
+            <div class="layer-header">
+                <span>第3層：出版社・メディア（IPホルダー）</span>
+                <small>コンテンツ制作・著作権管理</small>
+            </div>
+            <div class="card-grid">
+                <div class="org-card">
+                    <span class="tag" style="background:#f1c40f">出版</span>
+                    <span class="org-name">講談社</span>
+                    <div class="org-meta">進撃の巨人 / 東リベ</div>
+                    <div>世界的なIPライセンスビジネスへ転換成功。</div>
+                </div>
+                <div class="org-card">
+                    <span class="tag" style="background:#f1c40f">出版</span>
+                    <span class="org-name">集英社</span>
+                    <div class="org-meta">ジャンプIP (ワンピ他)</div>
+                    <div>圧倒的マンガIP。一ツ橋グループの中核。</div>
+                </div>
+                <div class="org-card">
+                    <span class="tag" style="background:#8e44ad">複合</span>
+                    <span class="org-name">KADOKAWA</span>
+                    <div class="org-meta">メディアミックス</div>
+                    <div>出版・映画・ゲーム・Web(ニコニコ)の垂直統合。</div>
+                </div>
+            </div>
+        </div>
+        <div class="arrow-connector">⬇ 印刷・システム・配信</div>
+
+        <div class="layer layer-4">
+            <div class="layer-header">
+                <span>第4層：印刷・テック（インフラ・実務）</span>
+                <small>製造・DX支援・配信基盤</small>
+            </div>
+            <div class="card-grid">
+                <div class="org-card">
+                    <span class="tag" style="background:#2ecc71">印刷</span>
+                    <span class="org-name">大日本印刷 (DNP)</span>
+                    <div class="org-meta">売上: 1.4兆円</div>
+                    <div>印刷技術を応用し、部材やBPO、電子書籍も展開。</div>
+                </div>
+                <div class="org-card">
+                    <span class="tag" style="background:#2ecc71">印刷</span>
+                    <span class="org-name">TOPPAN (凸版)</span>
+                    <div class="org-meta">売上: 1.6兆円</div>
+                    <div>デジタルマーケティング支援、DX事業を強化中。</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2>Part 2: 業務フェーズと発生する契約書類 (Micro Process)</h2>
+    <div class="flow-container">
+        <div class="flow-step step-1">
+            <span class="step-title">① 企画・提案・開始</span>
+            <small>Phase: コンペ・オリエン</small>
+            <ul class="doc-list">
+                <li class="doc-item"><span>秘密保持契約書 (NDA)</span><span class="doc-tag">必須</span></li>
+                <li class="doc-item"><span>基本取引契約書 (MSA)</span><span class="doc-tag">反復</span></li>
+                <li class="doc-item"><span>コンペ参加規約</span><span class="doc-tag">リスク</span></li>
+            </ul>
+            <div class="pain-text">⚠ 未発表IPを扱うため、初動でのNDA締結漏れが致命傷に。</div>
+        </div>
+
+        <div class="flow-step step-2">
+            <span class="step-title">② 発注・制作・仕様策定</span>
+            <small>Phase: 実制作・撮影・執筆</small>
+            <ul class="doc-list">
+                <li class="doc-item"><span>個別発注書 (3条書面)</span><span class="doc-tag">下請法</span></li>
+                <li class="doc-item"><span>業務委託契約書</span><span class="doc-tag">重要</span></li>
+                <li class="doc-item"><span>仕様変更覚書</span><span class="doc-tag">紛争源</span></li>
+            </ul>
+            <div class="pain-text">⚠ 口頭発注が横行。下請法（書面交付義務）違反リスク大。</div>
+        </div>
+
+        <div class="flow-step step-3">
+            <span class="step-title">③ 権利処理・出演</span>
+            <small>Phase: キャスティング・利用許諾</small>
+            <ul class="doc-list">
+                <li class="doc-item"><span>著作物利用許諾契約書</span><span class="doc-tag">IP</span></li>
+                <li class="doc-item"><span>出演契約書・肖像権同意</span><span class="doc-tag">期限</span></li>
+                <li class="doc-item"><span>音楽使用許諾書</span><span class="doc-tag">JASRAC</span></li>
+            </ul>
+            <div class="pain-text">⚠ 権利者が多岐にわたり、紙の郵送では公開日に間に合わない。</div>
+        </div>
+
+        <div class="flow-step step-4">
+            <span class="step-title">④ 納品・検収・管理</span>
+            <small>Phase: クローズ・二次利用</small>
+            <ul class="doc-list">
+                <li class="doc-item"><span>検収書・受領書</span><span class="doc-tag">支払</span></li>
+                <li class="doc-item"><span>請求書</span><span class="doc-tag">インボイス</span></li>
+                <li class="doc-item"><span>更新・解除通知書</span><span class="doc-tag">管理</span></li>
+            </ul>
+            <div class="pain-text">⚠ 契約終了後の広告取り下げ漏れ（肖像権侵害）が発生しやすい。</div>
+        </div>
+    </div>
+
+    <h2>Part 3: テックによる具体的課題解決 (Solutions)</h2>
+    <div class="solution-grid">
+        
+        <div class="tech-card tech-esign">
+            <div class="tech-header">
+                <div class="tech-icon">✍️</div>
+                <div>
+                    <div class="tech-title">電子契約 (e-Sign)</div>
+                    <small>対象: 発注書、NDA、出演同意書</small>
+                </div>
+            </div>
+            <div class="problem-box">
+                <strong>😡 Pain:</strong> フリーランス100人への発注書郵送・回収が限界。下請法の「直ちに交付」が守れない。
+            </div>
+            <div class="solution-box">
+                <strong>✨ Gain:</strong> スマホ完結の電子署名で一括送信・即時締結。
+            </div>
+            <ul class="impact-list">
+                <li>下請法コンプライアンス（タイムスタンプ付与）</li>
+                <li>印紙代（4,000円等）＆郵送コストの削減</li>
+                <li>リードタイム短縮（2週間→当日）</li>
+            </ul>
+        </div>
+
+        <div class="tech-card tech-review">
+            <div class="tech-header">
+                <div class="tech-icon">🤖</div>
+                <div>
+                    <div class="tech-title">AI契約レビュー</div>
+                    <small>対象: 業務委託、NDA、規約</small>
+                </div>
+            </div>
+            <div class="problem-box">
+                <strong>😡 Pain:</strong> クライアント提示の契約書リスク（賠償無制限など）が見抜けない。法務確認待ちで進行遅延。
+            </div>
+            <div class="solution-box">
+                <strong>✨ Gain:</strong> AIが数秒で不利な条項を検知し、修正案を提示。
+            </div>
+            <ul class="impact-list">
+                <li>「著作権の帰属」など不利条項の即時発見</li>
+                <li>法務リソースの最適化（定型契約はAI+現場で）</li>
+                <li>必須項目の抜け漏れ防止（反社条項など）</li>
+            </ul>
+        </div>
+
+        <div class="tech-card tech-manage">
+            <div class="tech-header">
+                <div class="tech-icon">🗂️</div>
+                <div>
+                    <div class="tech-title">契約管理 (CLM)</div>
+                    <small>対象: 権利台帳、過去の全契約</small>
+                </div>
+            </div>
+            <div class="problem-box">
+                <strong>😡 Pain:</strong> 10年前の契約書が見つからず電子化権が不明。出演契約の期限管理ができず肖像権侵害事故へ。
+            </div>
+            <div class="solution-box">
+                <strong>✨ Gain:</strong> 紙も電子も一元管理。AI-OCRで全文検索＆アラート通知。
+            </div>
+            <ul class="impact-list">
+                <li>権利情報の可視化（「電子化」「商品化」検索）</li>
+                <li>契約満了前のアラート通知で更新漏れ防止</li>
+                <li>ナレッジ共有による交渉力向上</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer style="margin-top: 50px; text-align: center; color: #666; font-size: 0.9em; border-top: 1px solid #ddd; padding-top: 20px;">
+        <p>Generated for Publishing & Ad Industry Analysis</p>
+    </footer>
+</div>
+
+</body>
+</html>
